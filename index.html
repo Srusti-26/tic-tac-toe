@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe Master</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== THEME TOGGLE ===== -->
+  <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+
+  <!-- ===== AUDIO ===== -->
+  <audio id="snd-click" src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_1a3f75d35f.mp3?filename=click-21156.mp3" preload="auto"></audio>
+  <audio id="snd-win"   src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf1ce2e.mp3?filename=success-1-6297.mp3" preload="auto"></audio>
+  <audio id="snd-draw"  src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0c6ff1e24.mp3?filename=interface-124464.mp3" preload="auto"></audio>
+
+  <div id="app">
+
+    <!-- ============ SCREEN: MENU ============ -->
+    <section id="screen-menu" class="screen active">
+      <div class="brand">
+        <span class="brand-x">X</span>
+        <span class="brand-o">O</span>
+      </div>
+      <h1>Tic‑Tac‑Toe</h1>
+      <p class="subtitle">Master the Grid</p>
+
+      <div class="menu-buttons">
+        <button class="btn btn-primary" id="btn-pvp">
+          <span class="btn-icon">👥</span> Player vs Player
+        </button>
+        <button class="btn btn-secondary" id="btn-ai">
+          <span class="btn-icon">🤖</span> Player vs AI
+        </button>
+      </div>
+
+      <div class="session-score-card">
+        <span>Session Record</span>
+        <span id="menu-record">0W – 0L – 0D</span>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: DIFFICULTY ============ -->
+    <section id="screen-difficulty" class="screen">
+      <h2>Choose Difficulty</h2>
+      <p class="subtitle">How brave are you?</p>
+      <div class="difficulty-list">
+        <button class="btn btn-easy"   data-diff="easy">😄 Easy</button>
+        <button class="btn btn-medium" data-diff="medium">⚡ Medium</button>
+        <button class="btn btn-hard"   data-diff="hard">💀 Hard — Unbeatable</button>
+      </div>
+      <button class="btn btn-ghost" id="diff-back">← Back</button>
+    </section>
+
+    <!-- ============ SCREEN: RPS ============ -->
+    <section id="screen-rps" class="screen">
+      <h2>Who Goes First?</h2>
+      <p class="subtitle">Rock · Paper · Scissors decides!</p>
+
+      <div class="rps-choices">
+        <button class="rps-btn" data-rps="rock"     title="Rock">🪨</button>
+        <button class="rps-btn" data-rps="paper"    title="Paper">📄</button>
+        <button class="rps-btn" data-rps="scissors" title="Scissors">✂️</button>
+      </div>
+
+      <div id="rps-result-box" class="rps-result hidden">
+        <p id="rps-you-label">You chose</p>
+        <div class="rps-showdown">
+          <span id="rps-you-emoji"></span>
+          <span class="rps-vs">VS</span>
+          <span id="rps-opp-emoji"></span>
+        </div>
+        <p id="rps-opp-label"></p>
+        <p id="rps-verdict"></p>
+        <button class="btn btn-primary" id="rps-proceed">▶ Start Game</button>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: GAME ============ -->
+    <section id="screen-game" class="screen">
+
+      <!-- Status bar -->
+      <div class="status-bar">
+        <div class="player-tag" id="tag-x">
+          <span class="sym x">X</span>
+          <span id="name-x">Player 1</span>
+        </div>
+        <div id="game-status">—</div>
+        <div class="player-tag" id="tag-o">
+          <span class="sym o">O</span>
+          <span id="name-o">Player 2</span>
+        </div>
+      </div>
+
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div class="score-cell">
+          <div id="sc-p1">0</div>
+          <label>Wins</label>
+        </div>
+        <div class="score-cell">
+          <div id="sc-draw">0</div>
+          <label>Draws</label>
+        </div>
+        <div class="score-cell">
+          <div id="sc-p2">0</div>
+          <label>Losses</label>
+        </div>
+      </div>
+
+      <!-- Board -->
+      <div id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+
+      <!-- Game log -->
+      <details class="history-panel">
+        <summary>📜 Game History</summary>
+        <ul id="history-log"></ul>
+      </details>
+
+      <!-- Controls -->
+      <div class="game-controls">
+        <button class="btn btn-primary" id="btn-new-round">🔄 New Round</button>
+        <button class="btn btn-danger"  id="btn-reset-score">🗑 Reset Scores</button>
+        <button class="btn btn-ghost"   id="btn-home">🏠 Home</button>
+      </div>
+    </section>
+
+    <!-- ============ MODAL: RESULT ============ -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div id="modal" class="modal">
+        <div id="modal-emoji" class="modal-emoji"></div>
+        <h3 id="modal-title"></h3>
+        <p  id="modal-msg"></p>
+        <button class="btn btn-primary" id="modal-ok">Next Round →</button>
+      </div>
+    </div>
+
+  </div><!-- #app -->
+
+  <!-- Entry point: ES module, imports game.js and ai.js internally -->
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
